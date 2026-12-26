@@ -1,0 +1,7 @@
+resolver: lts-20.25 # GHC 9.2.8
+install-ghc: true
+
+extra-deps:
+  - hspec-core-2.11.10
+
+allow-newer: true
