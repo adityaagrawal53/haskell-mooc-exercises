@@ -99,10 +99,19 @@ add a (Set xs) = Set (go xs)
 data Event = AddEggs | AddFlour | AddSugar | Mix | Bake
   deriving (Eq,Show)
 
-data State = Start | Error | Finished
+data State = Start | AddedEggs | AddedFlour | AddedSugar | AddedFlourAndSugar | Mixed | Error | Finished
   deriving (Eq,Show)
 
-step = todo
+step :: State -> Event -> State
+step Finished _ = Finished
+step Start AddEggs = AddedEggs
+step AddedEggs AddFlour = AddedFlour
+step AddedEggs AddSugar = AddedSugar
+step AddedSugar AddFlour = AddedFlourAndSugar
+step AddedFlour AddSugar = AddedFlourAndSugar
+step AddedFlourAndSugar Mix = Mixed
+step Mixed Bake = Finished
+step _ _ = Error 
 
 -- do not edit this
 bake :: [Event] -> State
@@ -122,7 +131,7 @@ bake events = go Start events
 --   average (1.0 :| [2.0,3.0])  ==>  2.0
 
 average :: Fractional a => NonEmpty a -> a
-average = todo
+average (x:|xs) = (sum xs + x) / fromIntegral (length xs + 1)
 
 ------------------------------------------------------------------------------
 -- Ex 5: reverse a NonEmpty list.
@@ -130,7 +139,9 @@ average = todo
 -- PS. The Data.List.NonEmpty type has been imported for you
 
 reverseNonEmpty :: NonEmpty a -> NonEmpty a
-reverseNonEmpty = todo
+reverseNonEmpty (x :| xs) =
+    case reverse (x : xs) of
+        (y:ys) -> y :| ys
 
 ------------------------------------------------------------------------------
 -- Ex 6: implement Semigroup instances for the Distance, Time and
@@ -142,7 +153,14 @@ reverseNonEmpty = todo
 -- velocity (Distance 50 <> Distance 10) (Time 1 <> Time 2)
 --    ==> Velocity 20
 
+instance Semigroup Distance where
+  (Distance a) <> (Distance b) = Distance (a + b)
 
+instance Semigroup Time where
+  (Time a) <> (Time b) = Time (a + b)
+
+instance Semigroup Velocity where
+  (Velocity a) <> (Velocity b) = Velocity (a + b)
 ------------------------------------------------------------------------------
 -- Ex 7: implement a Monoid instance for the Set type from exercise 2.
 -- The (<>) operation should be the union of sets.
