@@ -82,6 +82,7 @@ middle a b c =  max (max (min a b) (min b c)) (min c a)
 --   rangeOf [1.5,1.0,1.1,1.2]  ==> 0.5
 
 rangeOf :: (Ord a, Num a) => [a] -> a
+-- rangeOf :: Ord a => Num a => [a] -> a
 rangeOf xs = (maximum xs) - (minimum xs)
 
 ------------------------------------------------------------------------------

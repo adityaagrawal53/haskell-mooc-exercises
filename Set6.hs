@@ -109,9 +109,7 @@ instance Price a => Price [a] where
   price (x:xs) = price x + price xs
 
 instance Price a => Price (Maybe a) where
-  price Nothing = 0
-  price (Just x) = price x
-
+  price = maybe 0 price
 
 ------------------------------------------------------------------------------
 -- Ex 7: below you'll find the datatype Number, which is either an
